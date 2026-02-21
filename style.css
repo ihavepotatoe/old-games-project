@@ -1,0 +1,31 @@
+.checkout-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 999;
+  border-radius: 20px;
+  width: 7vw;
+  height: 5vh;
+}
+
+.checkout-field {
+  display: flex;
+  flex-direction: column;
+  width: 17vw;
+
+  gap: 4vh;
+  height: 40vh;
+  position: relative;
+  left: 40vw;
+  top: -30vh;
+}
+
+.homepage-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 999;
+  border-radius: 20px;
+  width: 7vw;
+  height: 5vh;
+}
