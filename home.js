@@ -5,9 +5,21 @@ let allGames = [];
 let cart = JSON.parse(localStorage.getItem("cart")) || [];
 
 async function fetchingGames() {
-  const response = await fetch("https://v2.api.noroff.dev/gamehub");
-  const result = await response.json();
-  allGames = result.data;
+  try {
+    const response = await fetch("https://v2.api.noroff.dev/gamehub");
+
+    if (!response.ok) {
+      throw new Error("Failed to fetch games");
+    }
+
+    const result = await response.json();
+    allGames = result.data;
+    return true;
+  } catch (error) {
+    productList.innerHTML =
+      "<li>Something went wrong loading the games. Please try again later.</li>";
+    return false;
+  }
 }
 
 function loadGames(games) {
@@ -60,7 +72,12 @@ async function Wait() {
   const loading = document.createElement("p");
   loading.textContent = "LOADING";
   document.body.appendChild(loading);
-  await fetchingGames();
+  const success = await fetchingGames();
+
+  if (!success) {
+    loading.remove();
+    return;
+  }
 
   const savedGenre = sessionStorage.getItem("selectedGenre") || "All";
 
@@ -75,7 +92,7 @@ async function Wait() {
   document.getElementById("filter-box").addEventListener("change", (event) => {
     const genre = event.target.value;
 
-    if (genre == "All") {
+    if (genre === "All") {
       loadGames(allGames);
       sessionStorage.setItem("selectedGenre", "All");
     } else {
@@ -92,13 +109,3 @@ function filterGames(genre) {
   sessionStorage.setItem("selectedGenre", genre);
   loadGames(filtered);
 }
-
-document.getElementById("filter-box").addEventListener("change", (event) => {
-  const genre = event.target.value;
-
-  if (genre === "All") {
-    loadGames(allGames);
-  } else {
-    filterGames(genre);
-  }
-});
