@@ -2,6 +2,7 @@ Old games store
 
 Description
 old games store is a web applicatin that aloows users to browse, filter and view classic(fake) video games. users can add games to their shopping cart and view individual products. the project uses the Noroff GameHub API.
+This project also has minimal to no css
 
 Built with
 
